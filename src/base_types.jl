@@ -720,8 +720,7 @@ $(DocStringExtensions.TYPEDFIELDS)
 end
 
 """
-    PoleZero(real, imaginary)
-    PoleZero(; real, imaginary)
+    PoleZero(; real, imaginary, number=missing)
 
 Complex numbers used as poles or zeros in channel response.
 
@@ -731,7 +730,7 @@ $(DocStringExtensions.TYPEDFIELDS)
 @with_kw struct PoleZero
     real::FloatNoUnit
     imaginary::FloatNoUnit
-    number::Int
+    number::M{Int} = missing
 end
 
 attribute_fields(::Type{PoleZero}) = (:number,)

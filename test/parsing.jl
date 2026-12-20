@@ -178,6 +178,14 @@ import EzXML
         end
     end
 
+    @testset "Pole without number" begin
+        pole(attributes) = StationXML.parse_node(StationXML.PoleZero,
+            EzXML.root(EzXML.parsexml("<Pole$attributes><Real>1.5</Real><Imaginary>-2</Imaginary></Pole>")), false)
+        @test pole("").number === missing
+        @test pole("").real.value == 1.5
+        @test pole(" number=\"3\"").number == 3
+    end
+
     @testset "Pressure channel" begin
         let node = EzXML.root(EzXML.parsexml("""
                 <Channel code="LDO" locationCode="00" startDate="2008-10-10T00:00:00" restrictedStatus="open">
